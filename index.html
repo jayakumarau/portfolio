@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jayakumar A U | Automation Test Lead</title>
-  <meta name="claude:search" content="A personal portfolio website for a QA automation test lead. Visitors read an intro, an experience timeline, skills, GitHub projects, a training academy section and contact links. Dark navy design with green and blue accents and a code-editor style hero card. Also called a resume site or developer portfolio." />
-  <meta name="description" content="Jayakumar A U, Automation Test Lead with 14+ years in test automation, API automation, Playwright, performance testing and QA leadership. Founder of Tech Life Academy." />
+  <meta name="claude:search" content="A personal portfolio website for a QA automation test lead. Visitors read an intro, an experience timeline, skills, GitHub projects and contact links. Dark navy design with green and blue accents and a code-editor style hero card. Also called a resume site or developer portfolio." />
+  <meta name="description" content="Jayakumar A U, Automation Test Lead with 14+ years in test automation, API automation, Playwright, performance testing, AI agent evaluations and QA leadership." />
   <meta property="og:title" content="Jayakumar A U | Automation Test Lead" />
-  <meta property="og:description" content="14+ years in test automation, API automation, Playwright and QA leadership. Founder of Tech Life Academy, Kochi." />
+  <meta property="og:description" content="14+ years in test automation, API automation, Playwright, AI agent evaluations and QA leadership." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,7 +27,6 @@
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
-        <a href="#academy">Academy</a>
         <a href="#contact" class="btn btn-small">Contact</a>
       </nav>
     </div>
@@ -40,7 +39,7 @@
         <div class="hero-text">
           <p class="eyebrow mono">// Automation Test Lead · Kochi, India</p>
           <h1>Hi, I'm <span class="accent">Jayakumar</span>.<br />I build test automation that teams trust.</h1>
-          <p class="lead">Senior Quality Lead with <strong>14+ years</strong> across UI, API and performance testing. Today I lead automation at <strong>IBM</strong>, and I train the next generation of QA engineers at <strong>Tech Life Academy</strong>.</p>
+          <p class="lead">Senior Quality Lead with <strong>14+ years</strong> across UI, API and performance testing. Today I lead automation at <strong>IBM</strong>, and I evaluate <strong>AI agents</strong>, mapping the results to dashboards.</p>
           <div class="hero-cta">
             <a href="#experience" class="btn">View my experience</a>
             <a href="#contact" class="btn btn-ghost">Get in touch</a>
@@ -59,6 +58,7 @@
   <span class="k">await</span> expect(years).toBeGreaterThan(<span class="n">14</span>);
   <span class="k">await</span> expect(stack).toContain(<span class="s">'Playwright'</span>);
   <span class="k">await</span> expect(stack).toContain(<span class="s">'pyTest'</span>);
+  <span class="k">await</span> expect(agents).toBeEvaluated();
   <span class="k">await</span> expect(team).toBeMentored();
 });
 
@@ -84,7 +84,7 @@
         <div class="prose">
           <p>I'm an accomplished Senior Quality Lead with over 14 years of experience in test automation, API automation and test management. I build robust test frameworks with Python, Robot Framework, Cucumber, Java, TestNG, Selenium and Playwright, and I'm strong in CI/CD.</p>
           <p>I've led teams through Agile and Waterfall delivery in healthcare, retail, banking and airline domains. Lately my work spans performance testing with JMeter and Locust, observability with Grafana and Prometheus, and AI-assisted development.</p>
-          <p>Alongside my role at IBM, I run <a href="#academy">Tech Life Academy</a>, where I teach QA and AI-driven automation.</p>
+          <p>I also work on agent evaluations: testing how AI agents perform and mapping the evaluation results to dashboards, so teams can track agent quality at a glance.</p>
         </div>
       </div>
     </section>
@@ -204,6 +204,10 @@
             <div class="chips"><span>BDD / Cucumber</span><span>TDD</span><span>TestNG</span><span>Page Object Model</span><span>Agile</span></div>
           </div>
           <div class="skill-card">
+            <h3>AI &amp; Agent Evaluation</h3>
+            <div class="chips"><span>Agent evaluations</span><span>Evaluation dashboards</span><span>AI-assisted development</span></div>
+          </div>
+          <div class="skill-card">
             <h3>CI/CD &amp; Tools</h3>
             <div class="chips"><span>Git / GitHub</span><span>GitLab</span><span>Jenkins</span><span>Jira</span><span>Slack alerts</span></div>
           </div>
@@ -233,27 +237,11 @@
       </div>
     </section>
 
-    <!-- ACADEMY -->
-    <section id="academy" class="section">
-      <div class="container academy">
-        <div>
-          <p class="eyebrow mono">05 · Teaching</p>
-          <h2>Tech Life Academy</h2>
-          <p class="prose">I founded Tech Life Academy to train engineers in the skills I use every day. Courses focus on practical, job-ready automation, with AI built into the workflow.</p>
-        </div>
-        <ul class="course-list">
-          <li><b>Quality Assurance</b><span>Testing fundamentals, test design and defect management</span></li>
-          <li><b>Playwright UI automation with AI</b><span>Modern browser automation, sped up by AI assistants</span></li>
-          <li><b>API automation</b><span>Testing REST services end to end in code</span></li>
-          <li><b>Software development with AI</b><span>Building real applications with AI-assisted coding</span></li>
-        </ul>
-      </div>
-    </section>
 
     <!-- CONTACT -->
     <section id="contact" class="section contact">
       <div class="container contact-inner">
-        <p class="eyebrow mono">06 · Contact</p>
+        <p class="eyebrow mono">05 · Contact</p>
         <h2>Let's work together.</h2>
         <p class="lead">Open to QA leadership roles, automation consulting and training partnerships.</p>
         <div class="contact-links">
