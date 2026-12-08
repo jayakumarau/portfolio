@@ -19,6 +19,9 @@ body {
   color: var(--text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
 }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; }
@@ -164,14 +167,6 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 .repo-empty { grid-column: 1 / -1; background: var(--card); border: 1px dashed var(--border); border-radius: var(--radius); padding: 28px; color: var(--muted); }
 .repo-empty a { color: var(--accent); }
 
-/* Academy */
-.academy { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: start; }
-.course-list { list-style: none; display: grid; gap: 14px; }
-.course-list li {
-  background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent);
-  border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column;
-}
-.course-list span { color: var(--muted); font-size: .93rem; }
 
 /* Contact */
 .contact { text-align: center; background: radial-gradient(ellipse at top, rgba(52, 211, 153, .1), transparent 60%); }
@@ -197,23 +192,52 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 .reveal.visible { opacity: 1; transform: none; }
 
 /* Responsive */
+/* Grid children may shrink below their content (stops the code card widening the page on phones) */
+.hero-inner > *, .two-col > *, .skills-grid > *, .repo-grid > *, .certs > *, .stats > *, .contact-links > * { min-width: 0; }
+
 @media (max-width: 960px) {
-  .hero-inner, .two-col, .academy { grid-template-columns: 1fr; gap: 36px; }
+  .hero-inner, .two-col { grid-template-columns: 1fr; gap: 36px; }
   .skills-grid, .repo-grid { grid-template-columns: repeat(2, 1fr); }
   .certs, .stats { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 720px) {
+  .container { padding: 0 20px; }
   .nav-toggle { display: block; }
   .nav-links {
-    position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0;
-    background: var(--bg); border-bottom: 1px solid var(--border); display: none; padding: 8px 24px 20px;
+    position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--bg); border-bottom: 1px solid var(--border); display: none; padding: 8px 20px 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .35);
   }
   .nav-links.open { display: flex; }
-  .nav-links a { width: 100%; padding: 12px 0; }
-  .nav-links .btn { justify-content: center; margin-top: 8px; }
-  .hero { padding-top: 56px; }
+  .nav-links a { width: 100%; padding: 14px 0; border-bottom: 1px solid rgba(35, 48, 92, .6); }
+  .nav-links .btn { justify-content: center; margin-top: 12px; border-bottom: 1px solid var(--accent); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .hero { padding: 48px 0 40px; }
+  .hero::before { width: 420px; height: 420px; }
+  .lead { font-size: 1.05rem; }
+  .hero-cta { margin: 26px 0 24px; }
+  .hero-cta .btn { flex: 1 1 auto; justify-content: center; }
+  .terminal pre { padding: 16px; font-size: .74rem; line-height: 1.7; }
+  .stats { margin-top: 40px; gap: 12px; }
+  .stat { padding: 16px; }
+  .stat b { font-size: 1.5rem; }
   .skills-grid, .repo-grid, .contact-links { grid-template-columns: 1fr; }
-  .section { padding: 72px 0; }
+  .section { padding: 64px 0; }
+  h2 { margin-bottom: 22px; }
+  .timeline { padding-left: 24px; }
+  .tl-dot { left: -24px; }
+  .tl-card { padding: 20px 18px; }
+  .tl-card:hover { transform: none; }
+  .tl-head { gap: 6px; }
+  .skill-card { padding: 20px; }
+  .footer-inner { flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+}
+@media (max-width: 520px) {
+  .certs { grid-template-columns: 1fr; }
+  .hero-cta { flex-direction: column; }
+  .hero-cta .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

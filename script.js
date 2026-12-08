@@ -23,7 +23,7 @@ const io = new IntersectionObserver(
   (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("visible"), io.unobserve(e.target))),
   { threshold: 0.12 }
 );
-document.querySelectorAll(".section h2, .tl-item, .skill-card, .cert, .course-list li, .stat").forEach((el) => {
+document.querySelectorAll(".section h2, .tl-item, .skill-card, .cert, .stat").forEach((el) => {
   el.classList.add("reveal");
   io.observe(el);
 });
